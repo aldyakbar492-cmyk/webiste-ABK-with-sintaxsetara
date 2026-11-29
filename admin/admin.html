@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin — KaryaBicara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div id="layar-login" class="login-wrap hidden">
+        <form id="form-login" class="login-card">
+            <h1>Karya<span>Bicara</span></h1>
+            <p class="sub">Masuk untuk mengelola karya yang diajukan.</p>
+
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required autocomplete="username">
+
+            <label for="login-sandi">Kata sandi</label>
+            <input id="login-sandi" type="password" required autocomplete="current-password">
+            <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:10px;cursor:pointer">
+                <input id="lihat-sandi" type="checkbox" style="width:auto"> Tampilkan kata sandi
+            </label>
+
+            <div id="login-error" class="login-error hidden"></div>
+
+            <button id="btn-login" type="submit" class="btn btn-primary">Masuk</button>
+            <button id="btn-google" type="button" class="btn btn-outline" style="margin-top:10px">Masuk dengan Google</button>
+        </form>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="layar-dashboard" class="hidden">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <h1>Karya<span>Bicara</span><small>ADMIN</small></h1>
+                <div class="topbar-actions">
+                    <span id="user-email" class="user-email"></span>
+                    <a class="btn btn-outline btn-small" href="../index.html" target="_blank" rel="noopener">Lihat Website</a>
+                    <button id="btn-keluar" class="btn btn-outline btn-small">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="stats">
+                <div class="stat"><small>Total Karya</small><strong id="stat-total">0</strong></div>
+                <div class="stat menunggu"><small>Menunggu</small><strong id="stat-menunggu">0</strong></div>
+                <div class="stat disetujui"><small>Disetujui</small><strong id="stat-disetujui">0</strong></div>
+                <div class="stat ditolak"><small>Ditolak</small><strong id="stat-ditolak">0</strong></div>
+            </div>
+
+            <div class="toolbar">
+                <div id="tabs" class="tabs">
+                    <button class="tab active" data-tab="menunggu">Menunggu <span class="count" id="tab-menunggu">0</span></button>
+                    <button class="tab" data-tab="disetujui">Disetujui <span class="count" id="tab-disetujui">0</span></button>
+                    <button class="tab" data-tab="ditolak">Ditolak <span class="count" id="tab-ditolak">0</span></button>
+                    <button class="tab" data-tab="semua">Semua <span class="count" id="tab-semua">0</span></button>
+                </div>
+                <div class="toolbar-right">
+                    <input id="cari" type="search" placeholder="Cari judul, nama, atau sekolah...">
+                    <button id="btn-setujui-semua" class="btn btn-primary btn-small hidden">Setujui Semua</button>
+                </div>
+            </div>
+
+            <div id="daftar" class="list"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <strong>Detail Karya</strong>
+                <button class="close-btn" data-aksi="tutup-modal" aria-label="Tutup">✕</button>
+            </div>
+            <div id="modal-isi" class="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="../firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

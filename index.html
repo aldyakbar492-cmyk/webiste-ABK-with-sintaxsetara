@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KaryaBicara adalah ruang apresiasi digital untuk karya dan kreativitas anak berkebutuhan khusus.">
+    <title>KaryaBicara — Ruang Apresiasi Karya Anak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    
+<!-- AKSESIBILITAS -->
+<div class="accessibility-bar">
+    <div class="container accessibility-inner">
+        <strong>⚙ Bantuan Aksesibilitas</strong>
+
+        <div class="accessibility-actions">
+            <button id="btn-toggle-dyslexic"
+                onclick="toggleAksesibilitas('dyslexic')">
+                Font Disleksia: <span id="status-dyslexic">Mati</span>
+            </button>
+
+            <button id="btn-toggle-textsize"
+                onclick="toggleAksesibilitas('largeText')">
+                Teks Besar: <span id="status-textsize">Normal</span>
+            </button>
+
+            <button id="btn-toggle-brightness"
+                onclick="toggleAksesibilitas('brightness')">
+                Kecerahan: <span id="status-brightness">Normal</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#beranda" class="brand">
+                <div class="brand-icon">✿</div>
+                <div>
+                    <h2>Karya<span>Bicara</span></h2>
+                    <small>Ruang Apresiasi Karya Anak</small>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#beranda">Beranda</a>
+                <a href="#galeri">Galeri Karya</a>
+                <a href="edukasi/edukasi.html">Edukasi</a>
+                <button class="btn btn-secondary" onclick="bukaModalAdmin()">🔒 Admin</button>
+                <button class="btn btn-primary" onclick="bukaModalUnggah()">
+                    + Ajukan Karya
+                </button>
+            </nav>
+
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">
+                <span id="icon-menu">☰</span>
+                <span id="icon-close" class="hidden">✕</span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a class="mobile-link" href="#beranda">Beranda</a>
+            <a class="mobile-link" href="#galeri">Galeri Karya</a>
+            <a class="mobile-link" href="edukasi/edukasi.html">Edukasi</a>
+            <a class="mobile-link" href="#tentang">Tentang Kami</a>
+            <button class="btn btn-secondary" onclick="bukaModalAdmin()">🔒 Admin</button>
+            <button class="btn btn-primary" onclick="bukaModalUnggah()">+ Ajukan Karya</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="eyebrow">✦ Ruang Apresiasi Anak Berkebutuhan Khusus</span>
+                <h1>
+                    Setiap Karya Layak Dilihat.
+                    <span>Setiap Kreativitas Layak Dihargai.</span>
+                </h1>
+                <p>
+                    KaryaBicara adalah ruang digital untuk menampilkan karya
+                    dan kreativitas anak berkebutuhan khusus. Mari mengenal
+                    cerita di balik setiap karya dan memberikan apresiasi positif.
+                </p>
+                <div class="hero-actions">
+                    <a href="#galeri" class="btn btn-primary">Jelajahi Karya →</a>
+                    <a href="edukasi/edukasi.html" class="btn btn-secondary">Pelajari Disabilitas</a>
+                    <button class="btn btn-secondary" onclick="bukaModalUnggah()">
+                        + Ajukan Karya Anak
+                    </button>
+                </div>
+                <small class="hero-note">
+                    Dikelola bersama orang tua, guru, dan komunitas pendamping.
+                </small>
+            </div>
+
+            <div class="hero-art">
+                <div class="art-card">
+                    <span class="art-label">RUANG UNTUK BERKARYA</span>
+                    <div class="art-grid">
+                        <div class="art-picture picture-one">
+                            <span class="sun"></span>
+                            <span class="hill hill-one"></span>
+                            <span class="hill hill-two"></span>
+                        </div>
+                        <div class="art-picture picture-two">✿</div>
+                        <div class="art-picture picture-three">✦ 〰 ✦</div>
+                    </div>
+                    <p>✦ Kreativitas punya banyak cara untuk bercerita.</p>
+                </div>
+                <span class="floating-note note-one">Karya yang bermakna</span>
+                <span class="floating-note note-two">Apresiasi tanpa batas</span>
+            </div>
+        </div>
+        <div class="hero-bottom">
+            Lihat karya mereka, kenali ceritanya, berikan apresiasimu.
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <main id="galeri" class="gallery-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">JELAJAHI KREATIVITAS</span>
+                <h2>Karya yang Punya Cerita</h2>
+                <p>
+                    Setiap karya memiliki cerita, proses, dan keunikan tersendiri.
+                    Pilih karya untuk mengenal lebih dekat.
+                </p>
+            </div>
+
+            <div class="gallery-toolbar">
+                <div class="filter-area">
+                    <label>Filter Jenis Karya</label>
+                    <div id="filter-karya-container" class="filter-list">
+                        <button class="filter-karya-btn active" data-karya="Semua">Semua Karya</button>
+                        <button class="filter-karya-btn" data-karya="Seni Lukis">Seni Lukis</button>
+                        <button class="filter-karya-btn" data-karya="Kerajinan Tangan">Kerajinan Tangan</button>
+                        <button class="filter-karya-btn" data-karya="Karya Digital">Karya Digital</button>
+                        <button class="filter-karya-btn" data-karya="Puisi & Cerita">Puisi & Cerita</button>
+                    </div>
+                </div>
+
+                <div class="search-area">
+                    <label for="search-input">Cari karya atau cerita</label>
+                    <input id="search-input" type="search" placeholder="Cari judul, kategori, atau nama...">
+                </div>
+            </div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">⌕</div>
+                <h3>Belum ada karya yang ditemukan</h3>
+                <p>Coba kata kunci atau kategori lainnya.</p>
+                <button class="btn btn-primary" onclick="resetSemuaFilter()">Tampilkan Semua Karya</button>
+            </div>
+
+            <div id="grid-karya" class="gallery-grid"></div>
+        </div>
+    </main>
+
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <h2>Karya<span>Bicara</span></h2>
+                <p>Ruang apresiasi digital untuk karya dan kreativitas anak.</p>
+            </div>
+            <small>© 2026 KaryaBicara. Dibangun dengan semangat inklusivitas.</small>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL -->
+    <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-box detail-box">
+            <div class="modal-header">
+                <strong>Kisah & Apresiasi Karya</strong>
+                <button onclick="tutupModalDetail()" class="close-btn" aria-label="Tutup">✕</button>
+            </div>
+            <div id="modal-detail-content" class="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- MODAL UNGGAH -->
+    <div id="modal-unggah" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <strong>Ajukan Karya Baru</strong>
+                <button onclick="tutupModalUnggah()" class="close-btn" aria-label="Tutup">✕</button>
+            </div>
+
+            <form onsubmit="simpanKaryaBaru(event)" class="upload-form">
+                <p class="form-notice">
+                    Formulir demo untuk orang tua atau guru pendamping.
+                    Pastikan sudah mendapat izin wali sebelum membagikan karya anak.
+                </p>
+
+                <label for="unggah-nama">Nama Anak *</label>
+                <input id="unggah-nama" required placeholder="Nama atau nama samaran">
+
+                <label for="unggah-sekolah">Asal Sekolah / Komunitas</label>
+                <input id="unggah-sekolah" placeholder="Nama sekolah atau komunitas">
+
+                <label for="unggah-abk">Profil Anak *</label>
+                <select id="unggah-abk" required>
+                    <option value="Teman Netra">Teman Netra</option>
+                    <option value="Teman Tuli">Teman Tuli</option>
+                    <option value="Spektrum Autisme">Spektrum Autisme</option>
+                    <option value="Down Syndrome">Down Syndrome</option>
+                    <option value="Disleksia">Disleksia</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+
+                <label for="unggah-kategori">Kategori Karya *</label>
+                <select id="unggah-kategori" required>
+                    <option value="Seni Lukis">Seni Lukis</option>
+                    <option value="Kerajinan Tangan">Kerajinan Tangan</option>
+                    <option value="Karya Digital">Karya Digital</option>
+                    <option value="Puisi & Cerita">Puisi & Cerita</option>
+                </select>
+
+                <label for="unggah-judul">Judul Karya *</label>
+                <input id="unggah-judul" required placeholder="Judul karya">
+
+                <label for="unggah-file-foto">Foto Karya *</label>
+                <input id="unggah-file-foto" type="file" accept="image/*" required>
+
+                <label for="unggah-file-video">Video Proses (Opsional)</label>
+                <input id="unggah-file-video" type="file" accept="video/*">
+
+                <label for="unggah-latar">Keterangan Singkat *</label>
+                <input id="unggah-latar" required placeholder="Ceritakan sedikit tentang karya">
+
+                <label for="unggah-cerita">Cerita di Balik Karya *</label>
+                <textarea id="unggah-cerita" required rows="4" placeholder="Ceritakan proses dan inspirasi karya..."></textarea>
+
+                <label class="consent-label">
+                    <input type="checkbox" id="unggah-izin" required>
+                    Saya menyatakan telah memperoleh izin orang tua/wali untuk mengirimkan karya ini.
+                </label>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="tutupModalUnggah()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Ajukan Karya</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN -->
+    <div id="modal-admin" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="judul-modal-admin">
+        <div class="modal-box">
+            <div class="modal-header">
+                <strong id="judul-modal-admin">🔒 Masuk Admin</strong>
+                <button onclick="tutupModalAdmin()" class="close-btn" aria-label="Tutup">✕</button>
+            </div>
+
+            <form onsubmit="masukAdmin(event)" class="upload-form">
+                <p class="form-notice">
+                    Bagian ini khusus admin KaryaBicara. Masuk dengan email dan kata sandi admin.
+                </p>
+
+                <label for="admin-email">Email</label>
+                <input id="admin-email" type="email" required autocomplete="username" placeholder="Email admin">
+
+                <label for="admin-sandi">Kata sandi</label>
+                <input id="admin-sandi" type="password" required autocomplete="current-password" placeholder="Kata sandi">
+
+                <label class="consent-label">
+                    <input type="checkbox" id="admin-lihat-sandi">
+                    Tampilkan kata sandi
+                </label>
+
+                <p id="admin-galat" class="form-notice hidden" role="alert" style="color:#9b3d33;background:#f8ebe8"></p>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="tutupModalAdmin()">Batal</button>
+                    <button id="btn-masuk-admin" type="submit" class="btn btn-primary">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edukasi singkat untuk mengenal berbagai disabilitas, dampaknya dalam keseharian, dan cara bersikap yang menghargai.">
+    <title>Edukasi — Mengenal Disabilitas | KaryaBicara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="edukasi.css">
+</head>
+<body>
+
+<!-- Filter untuk simulasi buta warna (dipakai edukasi.js) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <filter id="filter-protanopia" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="filter-deuteranopia" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="filter-tritanopia" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="filter-akromatopsia" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+        </filter>
+    </defs>
+</svg>
+
+
+<!-- AKSESIBILITAS -->
+<div class="accessibility-bar">
+    <div class="container accessibility-inner">
+        <strong>⚙ Bantuan Aksesibilitas</strong>
+
+        <div class="accessibility-actions">
+            <button id="btn-toggle-dyslexic" onclick="toggleAksesibilitas('dyslexic')">
+                Font Disleksia: <span id="status-dyslexic">Mati</span>
+            </button>
+
+            <button id="btn-toggle-textsize" onclick="toggleAksesibilitas('largeText')">
+                Teks Besar: <span id="status-textsize">Normal</span>
+            </button>
+
+            <button id="btn-toggle-brightness" onclick="toggleAksesibilitas('brightness')">
+                Kecerahan: <span id="status-brightness">Normal</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="../index.html#beranda" class="brand">
+            <div class="brand-icon">✿</div>
+            <div>
+                <h2>Karya<span>Bicara</span></h2>
+                <small>Ruang Apresiasi Karya Anak</small>
+            </div>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="../index.html#beranda">Beranda</a>
+            <a href="../index.html#galeri">Galeri Karya</a>
+            <a href="edukasi.html" aria-current="page">Edukasi</a>
+            <a href="../admin/admin.html">🔒 Admin</a>
+            <a class="btn btn-primary" href="../index.html#galeri">Lihat Karya</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">
+            <span id="icon-menu">☰</span>
+            <span id="icon-close" class="hidden">✕</span>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu hidden">
+        <a class="mobile-link" href="../index.html#beranda">Beranda</a>
+        <a class="mobile-link" href="../index.html#galeri">Galeri Karya</a>
+        <a class="mobile-link" href="edukasi.html">Edukasi</a>
+        <a class="mobile-link" href="../admin/admin.html">🔒 Admin</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="edu-hero">
+    <div class="container">
+        <span class="eyebrow">✦ Edukasi Singkat</span>
+        <h1>
+            Mengenal Disabilitas,
+            <span>Memahami Rasanya.</span>
+        </h1>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+        <div class="edu-hero-actions">
+            <a href="#profil" class="btn btn-primary">Mulai Belajar →</a>
+            <a href="#coba" class="btn btn-secondary">Coba Rasakan</a>
+        </div>
+    </div>
+</section>
+
+<main>
+
+    <!-- TIGA HAL -->
+    <section class="edu-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">DASAR YANG PERLU DIKETAHUI</span>
+                <h2>Tiga Hal yang Perlu Diingat</h2>
+            </div>
+
+            <div class="edu-points">
+                <article class="edu-point">
+                    <div class="edu-point-num">1</div>
+                    <h3>Lorem ipsum dolor</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </article>
+
+                <article class="edu-point">
+                    <div class="edu-point-num">2</div>
+                    <h3>Lorem ipsum dolor</h3>
+                    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </article>
+
+                <article class="edu-point">
+                    <div class="edu-point-num">3</div>
+                    <h3>Lorem ipsum dolor</h3>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="profil" class="edu-section edu-section-soft">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">KENALI LEBIH DEKAT</span>
+                <h2>Seperti Apa Sehari-harinya?</h2>
+                <p>
+                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+                </p>
+            </div>
+
+            <div class="edu-tabs" role="tablist" aria-label="Pilih jenis disabilitas">
+                <button class="edu-tab active" role="tab" aria-selected="true" aria-controls="panel-netra" data-profil="netra">Teman Netra</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-tuli" data-profil="tuli">Teman Tuli</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-daksa" data-profil="daksa">Teman Daksa</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-autisme" data-profil="autisme">Spektrum Autisme</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-down" data-profil="down">Down Syndrome</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-disleksia" data-profil="disleksia">Disleksia</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="panel-butawarna" data-profil="butawarna">Buta Warna</button>
+            </div>
+
+            <article id="panel-netra" class="edu-panel" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Teman Netra</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="netra">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-tuli" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Teman Tuli</h3>
+                    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="tuli">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-daksa" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Teman Daksa</h3>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="daksa">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-autisme" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Spektrum Autisme</h3>
+                    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="autisme">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-down" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Down Syndrome</h3>
+                    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="down">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-disleksia" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Disleksia</h3>
+                    <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="disleksia">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <article id="panel-butawarna" class="edu-panel hidden" role="tabpanel">
+                <header class="edu-panel-head">
+                    <h3>Buta Warna</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </header>
+
+                <div class="edu-grid">
+                    <div class="edu-box">
+                        <h4>Dampak sehari-hari</h4>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-feel">
+                        <h4>Rasanya seperti…</h4>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+
+                    <div class="edu-box edu-box-do">
+                        <h4>Yang membantu</h4>
+                        <ul>
+                            <li>Ut enim ad minim veniam quis nostrud.</li>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-box edu-box-dont">
+                        <h4>Sebaiknya dihindari</h4>
+                        <ul>
+                            <li>Duis aute irure dolor in reprehenderit.</li>
+                            <li>Lorem ipsum dolor sit amet consectetur.</li>
+                            <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="edu-link-sim-wrap">
+                    <a href="#coba" class="edu-link-sim" data-sim="butawarna">Coba simulasinya →</a>
+                </p>
+            </article>
+
+            <p class="edu-note">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+    </section>
+
+    <!-- COBA RASAKAN -->
+    <section id="coba" class="edu-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">COBA RASAKAN</span>
+                <h2>Simulasi Interaktif</h2>
+                <p>
+                    Pilih satu untuk mencoba merasakan hambatannya. Ini hanya gambaran kasar dan
+                    tidak bisa menggantikan pengalaman yang sebenarnya. Kamu bisa berhenti kapan saja.
+                </p>
+            </div>
+
+            <div class="edu-tabs" role="tablist" aria-label="Pilih simulasi">
+                <button class="edu-tab active" role="tab" aria-selected="true" aria-controls="sim-netra" data-sim="netra">Penglihatan</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-tuli" data-sim="tuli">Pendengaran</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-daksa" data-sim="daksa">Gerak Tubuh</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-autisme" data-sim="autisme">Spektrum Autisme</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-down" data-sim="down">Down Syndrome</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-disleksia" data-sim="disleksia">Disleksia</button>
+                <button class="edu-tab" role="tab" aria-selected="false" aria-controls="sim-butawarna" data-sim="butawarna">Buta Warna</button>
+            </div>
+
+            <article id="sim-netra" class="edu-panel" role="tabpanel">
+                <h3>Penglihatan yang terganggu</h3>
+                <p class="edu-demo-hint">Pilih jenis gangguan dan atur tingkatnya. Untuk penglihatan sempit dan bintik gelap, gerakkan kursor (atau jarimu) di area bawah.</p>
+
+                <div class="edu-sim-baris">
+                    <div>
+                        <label for="sim-netra-mode">Jenis gangguan</label>
+                        <select id="sim-netra-mode" class="edu-select">
+                            <option value="kabur">Penglihatan kabur</option>
+                            <option value="terowongan">Penglihatan sempit (seperti terowongan)</option>
+                            <option value="bintik">Bintik gelap di tengah</option>
+                            <option value="gelap">Hampir tanpa cahaya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sim-netra-tingkat">Tingkat: <span id="sim-netra-nilai">5</span></label>
+                        <input id="sim-netra-tingkat" type="range" min="1" max="10" step="1" value="5">
+                    </div>
+                </div>
+
+                <div id="sim-netra-area" class="edu-sim-area">
+                    <div id="sim-netra-konten" class="edu-sim-konten">
+                        <h4>Lorem ipsum dolor</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <div class="edu-sim-benda">
+                            <span>🔑<small>Kunci</small></span>
+                            <span>👛<small>Dompet</small></span>
+                            <span>📱<small>Ponsel</small></span>
+                            <span>💊<small>Obat</small></span>
+                        </div>
+                    </div>
+                    <div id="sim-netra-overlay" class="edu-sim-overlay" aria-hidden="true"></div>
+                </div>
+
+                <p class="edu-sim-catatan">Penglihatan sempit dan bintik gelap adalah dua contoh gangguan penglihatan. Teman netra mengalaminya dengan cara yang berbeda-beda.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-tuli" class="edu-panel hidden" role="tabpanel">
+                <h3>Suara yang sulit didengar</h3>
+                <p class="edu-demo-hint">Nyalakan volume perangkatmu. Atur tiga hal di bawah, lalu tekan "Putar suara". Semakin sedikit kata terdengar dan semakin bising, semakin sulit memahaminya.</p>
+
+                <div class="edu-sim-baris">
+                    <div>
+                        <label for="demo-suara">Kata yang terdengar: <span id="suara-nilai">60</span>%</label>
+                        <input id="demo-suara" type="range" min="20" max="100" step="5" value="60">
+                    </div>
+                    <div>
+                        <label for="demo-volume">Volume suara: <span id="volume-nilai">50</span>%</label>
+                        <input id="demo-volume" type="range" min="10" max="100" step="5" value="50">
+                    </div>
+                    <div>
+                        <label for="demo-bising">Kebisingan latar: <span id="bising-nilai">40</span>%</label>
+                        <input id="demo-bising" type="range" min="0" max="100" step="5" value="40">
+                    </div>
+                </div>
+
+                <label class="edu-cek">
+                    <input id="demo-tinitus" type="checkbox"> Tambahkan dengung di telinga (tinitus)
+                </label>
+
+                <div id="demo-suara-teks" class="edu-demo-teks" aria-live="polite"></div>
+
+                <div class="edu-demo-tombol">
+                    <button id="btn-putar-suara" class="btn btn-primary" type="button">▶ Putar suara</button>
+                    <button id="btn-acak-suara" class="btn btn-secondary" type="button">Acak kata yang hilang</button>
+                </div>
+                <p id="suara-status" class="edu-demo-status" role="status"></p>
+
+                <p class="edu-sim-catatan">Gangguan pendengaran bentuknya beragam. Simulasi ini hanya menggabungkan kata yang hilang, suara pelan, dan bising latar.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-daksa" class="edu-panel hidden" role="tabpanel">
+                <h3>Tangan yang sulit dikendalikan</h3>
+                <p class="edu-demo-hint">Klik lingkaran hijau sebanyak mungkin. Kursor akan bergetar seperti tangan yang sulit dikendalikan.</p>
+
+                <label for="sim-daksa-getar">Getaran tangan: <span id="sim-daksa-nilai">25</span></label>
+                <input id="sim-daksa-getar" type="range" min="0" max="60" step="5" value="25">
+
+                <div id="sim-daksa-area" class="edu-sim-area edu-daksa-area">
+                    <div id="sim-daksa-target" class="edu-target"></div>
+                    <div id="sim-daksa-kursor" class="edu-kursor hidden"></div>
+                </div>
+
+                <div class="edu-demo-tombol">
+                    <p class="edu-sim-skor">Berhasil: <strong id="sim-daksa-hit">0</strong> · Meleset: <strong id="sim-daksa-miss">0</strong></p>
+                    <button id="sim-daksa-reset" class="btn btn-secondary" type="button">Mulai ulang</button>
+                </div>
+
+                <h4 class="edu-sub">Jalur menuju gedung</h4>
+                <p class="edu-demo-hint">Bayangkan kamu memakai kursi roda. Jalur mana yang bisa kamu lewati?</p>
+                <div class="edu-jalur">
+                    <button type="button" class="btn btn-secondary" data-ok="0" data-pesan="Tidak bisa. Dua belas anak tangga tidak bisa dilewati kursi roda.">Tangga</button>
+                    <button type="button" class="btn btn-secondary" data-ok="0" data-pesan="Tidak bisa. Trotoar berlubang dan miring membuat roda tersangkut.">Trotoar berlubang</button>
+                    <button type="button" class="btn btn-secondary" data-ok="0" data-pesan="Tidak bisa. Pintu samping terlalu sempit untuk kursi roda.">Pintu samping</button>
+                    <button type="button" class="btn btn-secondary" data-ok="1" data-pesan="Bisa lewat. Tapi bayangkan kalau jalur landai ini tidak ada.">Jalur landai (ramp)</button>
+                </div>
+                <p id="sim-daksa-jalur-hasil" class="edu-demo-status" role="status"></p>
+
+                <p class="edu-sim-catatan">Disabilitas fisik sangat beragam. Banyak hambatannya datang dari bangunan dan jalan, bukan dari orangnya.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-autisme" class="edu-panel hidden" role="tabpanel">
+                <h3>Terlalu banyak rangsangan</h3>
+                <p class="edu-demo-hint">Selesaikan tugas kecil di bawah sambil rangsangan di sekitarnya makin ramai. Kamu bisa menurunkan tingkatnya atau mematikan suara kapan saja.</p>
+
+                <div class="edu-sim-baris">
+                    <div>
+                        <label for="sim-autisme-tingkat">Tingkat keramaian: <span id="sim-autisme-nilai">2</span></label>
+                        <input id="sim-autisme-tingkat" type="range" min="0" max="4" step="1" value="2">
+                    </div>
+                    <div>
+                        <label class="edu-cek">
+                            <input id="sim-autisme-suara" type="checkbox"> Nyalakan suara latar (pelan)
+                        </label>
+                    </div>
+                </div>
+
+                <div id="sim-autisme-area" class="edu-sim-area edu-sensori">
+                    <div class="edu-sensori-tugas">
+                        <strong>Tugas</strong>
+                        <p id="sim-autisme-instruksi">Ketik angka 7 pada kolom di bawah, lalu tekan Kirim.</p>
+                        <div class="edu-sensori-form">
+                            <input id="sim-autisme-input" type="number" min="0" max="9" inputmode="numeric" aria-label="Jawaban">
+                            <button id="sim-autisme-kirim" class="btn btn-primary" type="button">Kirim</button>
+                            <button id="sim-autisme-ulang" class="btn btn-secondary" type="button">Tugas baru</button>
+                        </div>
+                    </div>
+                    <div id="sim-autisme-layer" class="edu-gangguan-layer" aria-hidden="true"></div>
+                </div>
+                <p id="sim-autisme-umpan" class="edu-demo-status" role="status"></p>
+
+                <p class="edu-sim-catatan">Autisme tidak selalu berarti kewalahan oleh rangsangan, dan tiap orang berbeda. Ini hanya gambaran tentang betapa sulitnya memusatkan perhatian di tengah rangsangan yang terlalu banyak.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-down" class="edu-panel hidden" role="tabpanel">
+                <h3>Instruksi yang terlalu cepat</h3>
+                <p class="edu-demo-hint">Perhatikan instruksi yang muncul langkah demi langkah, lalu jawab pertanyaannya. Coba dengan kecepatan cepat, lalu pelan dengan gambar.</p>
+
+                <div class="edu-sim-baris">
+                    <div>
+                        <label for="sim-down-kecepatan">Kecepatan: <span id="sim-down-nilai">Sangat cepat</span></label>
+                        <input id="sim-down-kecepatan" type="range" min="1" max="5" step="1" value="1">
+                    </div>
+                    <div>
+                        <label class="edu-cek">
+                            <input id="sim-down-gambar" type="checkbox"> Tampilkan dengan gambar
+                        </label>
+                    </div>
+                </div>
+
+                <div id="sim-down-layar" class="edu-sim-area edu-layar-langkah" aria-live="polite">
+                    <small>Tekan "Mulai" untuk melihat instruksi.</small>
+                </div>
+                <div id="sim-down-pertanyaan" class="edu-pilihan"></div>
+
+                <div class="edu-demo-tombol">
+                    <button id="sim-down-mulai" class="btn btn-primary" type="button">▶ Mulai</button>
+                </div>
+                <p id="sim-down-umpan" class="edu-demo-status" role="status"></p>
+
+                <p class="edu-sim-catatan">Simulasi ini menggambarkan kebutuhan akan waktu, gambar, dan pengulangan. Ini bukan gambaran cara berpikir seseorang.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-disleksia" class="edu-panel hidden" role="tabpanel">
+                <h3>Membaca dengan usaha ekstra</h3>
+                <p class="edu-demo-hint">Coba baca kalimat di bawah. Geser tingkat kesulitannya, lalu tekan "Tampilkan teks aslinya" untuk melihat bunyinya.</p>
+
+                <label for="sim-disleksia-tingkat">Tingkat kesulitan: <span id="sim-disleksia-nilai">2</span></label>
+                <input id="sim-disleksia-tingkat" type="range" min="0" max="3" step="1" value="2">
+
+                <div id="sim-disleksia-teks" class="edu-demo-teks"></div>
+                <p id="sim-disleksia-asli" class="edu-demo-teks hidden"></p>
+
+                <div class="edu-demo-tombol">
+                    <button id="sim-disleksia-acak" class="btn btn-secondary" type="button">Acak ulang</button>
+                    <button id="sim-disleksia-jawab" class="btn btn-primary" type="button">Tampilkan teks aslinya</button>
+                </div>
+
+                <p class="edu-sim-catatan">Penyandang disleksia tidak selalu melihat huruf tertukar. Banyak yang kesulitan menghubungkan huruf dengan bunyinya, sehingga membaca terasa lambat dan melelahkan. Ini hanya gambaran usaha ekstra itu.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+
+            <article id="sim-butawarna" class="edu-panel hidden" role="tabpanel">
+                <h3>Dunia dengan buta warna</h3>
+                <p class="edu-demo-hint">Pilih jenis buta warna, lalu lihat bagaimana warna-warna ini tampak.</p>
+
+                <label for="demo-warna">Jenis penglihatan warna</label>
+                <select id="demo-warna" class="edu-select">
+                    <option value="normal">Normal</option>
+                    <option value="deuteranopia">Deuteranopia (hijau melemah)</option>
+                    <option value="protanopia">Protanopia (merah melemah)</option>
+                    <option value="tritanopia">Tritanopia (biru-kuning)</option>
+                    <option value="akromatopsia">Akromatopsia (tanpa warna)</option>
+                </select>
+
+                <div id="demo-warna-area" class="edu-warna-area">
+                    <div class="edu-spektrum"></div>
+                    <div class="edu-swatches">
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#d62828"></div><small>Merah</small></div>
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#2e9e4f"></div><small>Hijau</small></div>
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#f77f00"></div><small>Oranye</small></div>
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#8b5a2b"></div><small>Cokelat</small></div>
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#7b2cbf"></div><small>Ungu</small></div>
+                        <div class="edu-swatch-item"><div class="edu-swatch" style="background:#1d6fd1"></div><small>Biru</small></div>
+                    </div>
+                </div>
+
+                <p class="edu-sim-catatan">Simulasi warna hanya perkiraan. Tiap orang dengan buta warna mengalaminya berbeda.</p>
+                <p class="edu-demo-refleksi">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- CARA BERSIKAP -->
+    <section class="edu-section edu-section-soft">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">BERSIKAP DENGAN TEPAT</span>
+                <h2>Apa yang Bisa Kita Lakukan?</h2>
+            </div>
+
+            <div class="edu-dodont">
+                <div class="edu-box edu-box-do">
+                    <h4>Lakukan</h4>
+                    <ul>
+                        <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                        <li>Ut enim ad minim veniam quis nostrud.</li>
+                        <li>Duis aute irure dolor in reprehenderit.</li>
+                        <li>Excepteur sint occaecat cupidatat non proident.</li>
+                    </ul>
+                </div>
+
+                <div class="edu-box edu-box-dont">
+                    <h4>Hindari</h4>
+                    <ul>
+                        <li>Lorem ipsum dolor sit amet consectetur.</li>
+                        <li>Sed do eiusmod tempor incididunt ut labore.</li>
+                        <li>Ut enim ad minim veniam quis nostrud.</li>
+                        <li>Duis aute irure dolor in reprehenderit.</li>
+                        <li>Excepteur sint occaecat cupidatat non proident.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="edu-words">
+                <h4>Kata yang tepat</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AJAKAN -->
+    <section class="edu-section">
+        <div class="container">
+            <div class="edu-cta">
+                <h2>Sudah Mengenal? Sekarang Lihat Karya Mereka.</h2>
+                <p>Setiap karya di KaryaBicara punya cerita. Kenali ceritanya dan berikan apresiasimu.</p>
+                <a href="../index.html#galeri" class="btn btn-primary">Jelajahi Karya →</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div>
+            <h2>Karya<span>Bicara</span></h2>
+            <p>Ruang apresiasi digital untuk karya dan kreativitas anak.</p>
+        </div>
+        <small>© 2026 KaryaBicara. Dibangun dengan semangat inklusivitas.</small>
+    </div>
+</footer>
+
+<script src="edukasi.js"></script>
+</body>
+</html>
