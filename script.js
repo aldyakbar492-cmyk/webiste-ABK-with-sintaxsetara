@@ -567,14 +567,18 @@ async function bukaModalAdmin() {
     // Jika sudah login sebagai admin, langsung ke dashboard
     const auth = ambilAuth();
     if (auth && auth.currentUser) {
+        // Buka tab kosong sekarang (saat klik) supaya tidak diblokir browser
+        const tabAdmin = window.open("", "_blank");
         try {
             if (await apakahAdmin(auth.currentUser)) {
-                location.href = "admin/admin.html";
+                if (tabAdmin) { tabAdmin.location.href = "admin/admin.html"; }
+                else { window.open("admin/admin.html", "_blank"); }
                 return;
             }
         } catch (error) {
             console.error(error);
         }
+        if (tabAdmin) { tabAdmin.close(); }
     }
 
     tampilkanGalatAdmin("");
@@ -603,6 +607,9 @@ async function masukAdmin(event) {
     const sandi = document.getElementById("admin-sandi").value;
     const tombol = document.getElementById("btn-masuk-admin");
 
+    // Buka tab kosong sekarang (saat klik) supaya tidak diblokir browser
+    const tabAdmin = window.open("", "_blank");
+
     tombol.disabled = true;
     tombol.textContent = "Memeriksa...";
     tampilkanGalatAdmin("");
@@ -612,6 +619,7 @@ async function masukAdmin(event) {
 
         if (!(await apakahAdmin(hasil.user))) {
             const uid = hasil.user.uid;
+            if (tabAdmin) { tabAdmin.close(); }
             await auth.signOut();
             tampilkanGalatAdmin(
                 "Login berhasil, tetapi akun ini belum terdaftar sebagai admin. " +
@@ -622,9 +630,12 @@ async function masukAdmin(event) {
         }
 
         document.getElementById("admin-sandi").value = "";
-        location.href = "admin/admin.html";
+        if (tabAdmin) { tabAdmin.location.href = "admin/admin.html"; }
+        else { window.open("admin/admin.html", "_blank"); }
+        tutupModalAdmin();
     } catch (error) {
         console.error(error);
+        if (tabAdmin) { tabAdmin.close(); }
         tampilkanGalatAdmin(pesanGalatAuth(error));
     } finally {
         tombol.disabled = false;
